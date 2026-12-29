@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MPI Tarikh Tasyri’</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f7f6;--card:#fff;--ink:#10262b;--teal:#0b6e69;--gold:#b7841c;--line:#cadbd8;--ok:#d6f2df;--no:#fbdcda}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c1b1f;--card:#132a2f;--ink:#e6f2f0;--teal:#48c2b8;--gold:#e7b955;--line:#2b494e;--ok:#174a2c;--no:#57251f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'Plus Jakarta Sans',system-ui,sans-serif}
+#glow{position:fixed;width:340px;height:340px;margin:-170px;border-radius:50%;background:radial-gradient(var(--gold),transparent 65%);opacity:.14;pointer-events:none;left:-400px;top:0}
+header,main{max-width:820px;margin:auto;padding:16px}
+h1{font:700 2.6rem/1.5 Amiri,serif;margin:8px 0;color:var(--teal)}
+nav{position:sticky;top:0;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 16px;justify-content:safe center;z-index:2;border-bottom:1px solid var(--line)}
+button,input,textarea,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+button{cursor:pointer;transition:.2s}button:hover{border-color:var(--gold);transform:translateY(-2px)}
+button.on{background:var(--teal);color:var(--bg)}
+section{display:none}section.show{display:block;animation:in .5s}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.box,details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;transition:transform .15s}
+summary{cursor:pointer;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ex{border-left:4px solid var(--gold);padding-left:10px}
+.zone{flex:1 1 180px;min-height:80px;border:2px dashed var(--line);border-radius:10px;padding:8px}
+textarea,input[type=range]{width:100%}
+.ok{background:var(--ok)}.no{background:var(--no)}
+table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{border:1px solid var(--line);padding:4px 6px;text-align:left}
+label{display:block;padding:4px 0;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#quiz{font-family:Amiri,serif;font-size:1.2rem}.key{border-top:1px solid var(--line);padding-top:8px}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+<header><h1 lang="ar" dir="rtl">تاريخ التشريع الإسلامي</h1>
+<p>Media pembelajaran interaktif Tarikh Tasyri’, tingkat I Syariah. Klik lima periode fikih untuk memulai perjalanan.</p>
+<div class="row" id="adwar"></div><div class="box" id="daur" aria-live="polite"></div></header>
+<nav id="nav"></nav>
+<main>
+<section id="Tujuan"><div class="box"><h2>Belajar mendalam: sadar, bermakna, menggembirakan</h2>
+<p><b>Memahami:</b> baca Materi dan jelaskan ulang dengan bahasamu.<br><b>Mengaplikasi:</b> coba Simulasi dan contoh kasus.<br><b>Merefleksi:</b> uji diri di Latihan, lalu telaah jawaban yang salah.</p>
+<p>Tujuan: kamu mampu membedakan syariah dan fikih, mengurutkan periode tasyri’, membandingkan mazhab, dan menerapkan sumber hukum pada kasus sederhana.</p>
+<p><b>Pertanyaan pemantik:</b> mengapa ulama yang sama-sama berpegang pada Al-Qur’an dan Sunnah bisa berbeda pendapat?</p></div></section>
+<section id="Materi"></section>
+<section id="Simulasi">
+<div class="box"><h2>Tahapan tadarruj</h2><div class="row" id="tdP"></div><input type="range" id="kh" min="0" max="3" value="0" aria-label="Tahap"><div id="khOut" aria-live="polite"></div></div>
+<div class="box"><h2>Mesin qiyas</h2><p>Asal: khamr (haram). ‘Illat: memabukkan. Pilih kasus cabang.</p><div class="row" id="qy"></div><p id="qyOut" aria-live="polite"></p></div>
+<div class="box"><h2>Penguji ‘urf</h2><p>Centang syarat yang dipenuhi suatu kebiasaan.</p><div id="urf"></div><p id="urfOut" aria-live="polite"></p></div>
+<div class="box"><h2>Timbangan sadd al-dzari’ah</h2><p>Seberapa besar sarana yang mubah mengantar ke kerusakan?</p><div class="row" id="sd"></div><p id="sdOut" aria-live="polite"></p></div>
+<div class="box"><h2>Alur istinbath sahabat</h2><p id="ist" aria-live="polite"></p><div class="row" id="istB"></div></div></section>
+<section id="Latihan">
+<details><summary>Analisis materi dan kisi-kisi soal</summary><p>Fokus: konsep dasar, periodisasi, mazhab, dan sumber hukum. C1 mengingat, C2 memahami, C3–C4 menerapkan dan menganalisis.</p><table id="kisi"><tr><th>No</th><th>Topik</th><th>Level</th><th>Tipe</th></tr></table></details>
+<p><input id="nama" placeholder="Nama kamu"></p><div id="quiz"></div>
+<div class="row"><button onclick="nilai()">Periksa jawaban</button><button onclick="buat()">Ulangi</button></div><div id="hasil" class="box" aria-live="polite">Skor muncul di sini.</div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),el=(t,h,p,c)=>{const e=document.createElement(t);e.innerHTML=h;if(c)e.className=c;p&&p.append(e);return e},acak=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+
+[['Pembentukan','Masa Rasul ﷺ, sejak bi’tsah sampai 11 H. Sumbernya wahyu: Al-Qur’an dan Sunnah.'],['Pembangunan','11–132 H: Khulafa Rasyidin dan Umayyah. Muncul ijma’, ijtihad, madrasah ra’yi dan hadits.'],['Keemasan','132 H sampai pertengahan abad 4 H. Lahir dan matang mazhab-mazhab fikih.'],['Taqlid','Pertengahan abad 4 H sampai 656 H (jatuhnya Baghdad). Kekayaan fikih ditata, taqlid menguat.'],['Kebangkitan','656 H sampai kini. Diawali masa jumud, lalu kodifikasi, ensiklopedia, dan majma’ fikih.']].forEach((d,i)=>{const b=el('button',(i+1)+'. '+d[0],$('#adwar'));b.onclick=()=>{$('#daur').innerHTML='<b>Periode '+d[0]+'.</b> '+d[1];[...$('#adwar').children].forEach(x=>x.classList.toggle('on',x==b))};i||b.click()});
+
+[
+['الباب الأول: الفقه والشريعة',[
+[`الفقه لغةً له معنيان: الفهم المطلق: أي مجرد الفهم، سواء كان دقيقاً أم لا. الفهم الدقيق: وهو الذي يحتاج إلى إعمال فكر واجتهاد.`,`Fikih secara bahasa: pemahaman mutlak (mendalam atau tidak), dan pemahaman mendalam yang butuh pikiran serta ijtihad.`],
+[`الفقه اصطلاحاً: العلم بالأحكام الشرعية العملية المكتسب من أدلتها التفصيلية.
+أول من عرّفه: أبو حنيفة: "معرفة النفس ما لها وما عليها".`,`Istilah: ilmu tentang hukum syar’i amaliyah yang digali dari dalil terperinci. Abu Hanifah: jiwa mengetahui hak dan kewajibannya.`],
+[`الشريعة لغةً: الطريقة المستقيمة التي لا اعوجاج فيها، ومورد الماء الظاهر الجاري الذي لا ينقطع ويقصده الناس للشرب.
+اصطلاحاً: ما شرعه الله لعباده من العقائد والعبادات والأخلاق ونظم الحياة.`,`Syariah secara bahasa: jalan lurus, dan sumber air yang terus mengalir. Istilah: apa yang Allah syariatkan berupa akidah, ibadah, akhlak, dan tatanan hidup.`],
+[`شروط إطلاق لفظ "شريعة": أن يكون مصدرها الله عز وجل. أن تكفل تنظيم حياة الناس في دنياهم وأخراهم. ألا يصيبها التحريف والتبديل. أن تكون خالية من الأهواء والرغبات.`,`Syarat disebut syariah: bersumber dari Allah, mengatur kehidupan dunia akhirat, tidak diubah, dan bebas dari hawa nafsu.`],
+[`الأحكام المستمدة من نصوص قطعية تسمى شريعة وفقهاً في نفس الوقت.
+الأحكام المستمدة من اجتهاد في نصوص ظنية تسمى فقهاً فقط ولا تسمى شريعة.`,`Hukum dari nash qath’i disebut syariah sekaligus fikih; hasil ijtihad atas nash zhanni hanya disebut fikih.`],
+[`الشريعة الإسلامية خاتمة ومهيمنة: مصدقة لما صح في الشرائع السابقة، مهيمنة عليها (تنسخ ما لا يناسب وتصحح ما حُرّف).`,`Syariat Islam penutup: membenarkan yang sahih dari syariat terdahulu, menasakh yang tidak sesuai, dan mengoreksi yang diubah.`]]],
+['الباب الثاني: شبهة القانون الروماني، والتشريع السماوي والوضعي',[
+[`الزعم: ادعى بعض المستشرقين (مثل جولد تسيهر وفون كريمر وشيلدون آموس) أن الفقه الإسلامي مقتبس من القانون الروماني.`,`Klaim sebagian orientalis (Goldziher, Von Kremer, Sheldon Amos): fikih diambil dari hukum Romawi.`],
+[`الرد: النبي كان أمياً لا يقرأ ولا يكتب بنص القرآن. مدارس القانون كانت مندثرة. لم تترجم نصوص القانون الروماني للعربية في عصر تدوين الفقه.`,`Bantahan: Nabi ummi; sekolah hukum Romawi sudah lenyap; naskah hukum Romawi tidak diterjemahkan pada masa kodifikasi fikih.`],
+[`نظم موجودة في الشريعة فقط: الوقف الخيري، الشفعة، اعتبار الرضاع مانعاً من الزواج، الحسبة، التعزير.
+نظم موجودة في القانون الروماني فقط: السلطة الأبوية، الزواج مع السيادة، التبني.`,`Khas syariat: wakaf, syuf’ah, persusuan sebagai penghalang nikah, hisbah, ta’zir. Khas Romawi: kekuasaan mutlak ayah, nikah manus, adopsi.`],
+[`التشريع السماوي: مصدره الوحي المنزل من عند الله. التشريع الوضعي: مصدره البشر.
+الشريعة: الجزاء ذو شقين (دنيوي وأخروي). القانون: الجزاء دنيوي فقط.`,`Samawi bersumber dari wahyu, wadh’i dari manusia. Balasan syariat di dunia dan akhirat; hukum buatan hanya di dunia.`],
+[`تحريم الخمر في الإسلام: تم بكلمة "فاجتنبوه" فامتثل الجميع فوراً. وفي أمريكا: صدر قانون (1930) لمنعها، لكنه فشل وتم إلغاؤه عام 1933.`,`Larangan khamr dalam Islam langsung ditaati; larangan di Amerika gagal dan dicabut 1933. Catatan: tahun mulainya yang benar 1920, bukan 1930.`]]],
+['الباب الثالث: أسس التشريع الإسلامي',[
+[`الأسس هي: حفظ مصالح العباد، قلة التكاليف، رفع الحرج، التدرج في التشريع، العدالة، المساواة.`,`Asasnya: menjaga maslahat hamba, sedikit beban, menghilangkan kesulitan, bertahap, keadilan, dan persamaan.`],
+[`حفظ مصالح العباد: الشريعة مبناها وأساسها على الحكم ومصالح العباد في المعاش والمعاد.
+أدلة مراعاة المصالح: تعليل الأحكام، مشروعية الرخص، النسخ (في زمن الوحي)، تغير الفتوى.
+مثال: منع عمر بن الخطاب سهم المؤلفة قلوبهم من الزكاة لانتفاء العلة.`,`Syariat dibangun di atas hikmah dan maslahat dunia akhirat. Buktinya: hukum diberi alasan, adanya rukhsah, nasakh di masa wahyu, dan fatwa bisa berubah. Contoh: Umar menahan bagian muallaf karena ‘illatnya sudah tidak ada.`],
+[`الضرورات الخمس حسب الأهمية: الدين، النفس، النسب، العقل، المال.
+حفظ الدين: غرس العقيدة الصحيحة، وتشريع عقوبة الردة.
+حفظ النفس: تحريم الانتحار، والنهي عن ترويع المسلم.
+حفظ العقل: جعله مناط التكليف، وتحريم كل ما يزيل العقل أو يفسده.
+حفظ النسل: تشريع الزواج، وتحريم الزنا ومقدماته.
+حفظ المال: الأمر بالسعي لكسب الرزق، وتحريم الربا والسرقة.`,`Lima darurat menurut urutan: agama, jiwa, nasab, akal, harta. Masing-masing dijaga dengan menegakkannya dan mencegah yang merusaknya.`],
+[`قلة التكاليف: (يَا أَيُّهَا الَّذِينَ آمَنُوا لَا تَسْأَلُوا عَنْ أَشْيَاءَ إِنْ تُبْدَ لَكُمْ تَسُؤْكُمْ).
+الصلاة خمس في اليوم والليلة، والصيام شهر واحد في السنة، والحج مرة واحدة في العمر على المستطيع.`,`Sedikit beban: shalat lima waktu, puasa sebulan setahun, haji sekali seumur hidup bagi yang mampu.`],
+[`رفع الحرج: القاعدة: المشقة تجلب التيسير. (يُرِيدُ اللَّهُ بِكُمُ الْيُسْرَ وَلَا يُرِيدُ بِكُمُ الْعُسْرَ).
+ضابط المشقة (قول القرافي): مشقة لا تنفك عن العبادة لا توجب التخفيف. ومشقة تنفك عنها: عليا توجب التخفيف، ودنيا لا توجبه، ووسطى يُختلف فيها.`,`Kaidah: kesulitan mendatangkan kemudahan. Menurut Al-Qarafi: kesulitan yang melekat pada ibadah tidak meringankan. Yang bisa terpisah: berat meringankan, ringan tidak, sedang diperselisihkan.`],
+[`التدرج: بيان الأحكام الشرعية للناس شيئاً فشيئاً.
+أنواعه: التدرج الزمني، التدرج النوعي، التدرج البياني.`,`Tadarruj: menjelaskan hukum sedikit demi sedikit. Jenisnya: menurut waktu, menurut macam, dan menurut penjelasan (global lalu rinci).`],
+[`مراحل تحريم الخمر:
+١. التنفير الضمني: (تَتَّخِذُونَ مِنْهُ سَكَرًا وَرِزْقًا حَسَنًا).
+٢. الموازنة العقلية: (وَإِثْمُهُمَا أَكْبَرُ مِنْ نَفْعِهِمَا).
+٣. التحريم الجزئي: (لَا تَقْرَبُوا الصَّلَاةَ وَأَنْتُمْ سُكَارَى).
+٤. التحريم القاطع: (رِجْسٌ مِنْ عَمَلِ الشَّيْطَانِ فَاجْتَنِبُوهُ).`,`Khamr: sindiran halus, lalu timbangan akal, lalu larangan sebagian, lalu haram total.`],
+[`مراحل تحريم الربا:
+١. الإشعار بأنه لا بركة فيه: (فَلَا يَرْبُو عِنْدَ اللَّهِ).
+٢. التنديد به كخلق يهودي: (وَأَخْذِهِمُ الرِّبَا وَقَدْ نُهُوا عَنْهُ).
+٣. النهي الجزئي: (لَا تَأْكُلُوا الرِّبَا أَضْعَافًا مُضَاعَفَةً).
+٤. التحريم القاطع: (وَذَرُوا مَا بَقِيَ مِنَ الرِّبَا).`,`Riba: diberi tahu tidak berkah, lalu dicela sebagai perilaku Yahudi, lalu dilarang yang berlipat ganda, lalu haram seluruhnya.`]]],
+['الباب الرابع: أدوار الفقه وعصر الرسول ﷺ والخلفاء الراشدين',[
+[`أدوار الفقه:
+١. التكوين والتأسيس: عصر الرسول ﷺ (من البعثة حتى وفاته 11 هـ).
+٢. البناء والكمال: من وفاة النبي ﷺ حتى نهاية الدولة الأموية (11 - 132 هـ).
+٣. الازدهار الفقهي: إلى منتصف القرن الرابع الهجري.
+٤. تنظيم الثروة الفقهية والتقليد: إلى سقوط بغداد 656 هـ.
+٥. النهضة الفقهية الحديثة: من 656 هـ إلى الآن.`,`Lima periode: pembentukan (masa Rasul), pembangunan (11–132 H), keemasan (sampai pertengahan abad 4 H), penataan dan taqlid (sampai 656 H), kebangkitan (656 H sampai kini).`],
+[`أحوال العرب قبل البعثة: الديانة السائدة الوثنية. وكانت لديهم أحكام متناثرة من بقايا شريعة إسماعيل، منها: صيام يوم عاشوراء، والقسامة.`,`Sebelum bi’tsah: penyembahan berhala dominan, dengan sisa syariat Ismail seperti puasa Asyura dan qasamah.`],
+[`المرحلة المكية (13 سنة تقريباً): المحور الأساسي: العقيدة.
+المرحلة المدنية (10 سنوات): تنظيم حياة الناس وتقرير الأحكام العملية.`,`Makkah (±13 tahun): akidah. Madinah (10 tahun): hukum amaliyah dan pengaturan kehidupan.`],
+[`خصائص التشريع في عصر الرسول ﷺ: وحدة المصدر، اكتمال التشريع، وحدة المرجع للاستفتاء، الواقعية.`,`Ciri masa Rasul: satu sumber (wahyu), syariat sempurna, satu rujukan fatwa, dan membahas kejadian nyata.`],
+[`منهج الصحابة في استنباط الأحكام: القرآن الكريم، ثم السنة النبوية، ثم الإجماع (الشورى)، ثم الاجتهاد بالرأي.`,`Urutan istinbath sahabat: Al-Qur’an, Sunnah, ijma’ (musyawarah), lalu ijtihad dengan ra’yu.`],
+[`أسباب الخلاف الفقهي: العلم ببعض السنة دون بعض، عدم الوثوق بالسنة، الاختلاف في فهم النصوص، الاجتهاد فيما لا نص فيه، التعارض الظاهري بين النصوص.
+مثال: "القرء" هل هو الطهر (رأي عائشة وزيد) أم الحيض (رأي عمر وابن مسعود).`,`Sebab khilaf: tidak semua hadits sampai, ragu pada riwayat, beda memahami nash, ijtihad tanpa nash, dan nash yang tampak bertentangan. Contoh: quru’ bermakna suci atau haid.`],
+[`أحكام لم يطبقها الصحابة لوجود مانع (تعطيل لا إلغاء): سهم المؤلفة قلوبهم لانعدام العلة، وحد السرقة عام المجاعة لشبهة الضرورة.`,`Ditangguhkan karena ada penghalang, bukan dihapus: bagian muallaf (‘illat hilang) dan had pencurian saat paceklik (syubhat darurat).`],
+[`الخوارج: هم الذين خرجوا على الإمام علي بن أبي طالب بسبب قبوله التحكيم.
+الشيعة: الطائفة التي تشايع علي بن أبي طالب، وترى أحقيته وبنيه بالخلافة.`,`Khawarij: keluar dari barisan Ali karena ia menerima tahkim. Syiah: pendukung Ali yang memandang ia dan keturunannya lebih berhak atas khilafah.`],
+[`من فقه الخلفاء: أبو بكر: التسوية في العطاء. عمر: زيادة حد شارب الخمر إلى 80 جلدة. عثمان: نسخ القرآن الكريم وتوزيعه على الأمصار. علي: من تزوج امرأة في عدة غيره لا تحرم عليه تحريماً مؤبداً.
+عائشة: كانت أفقه نساء الأمة على الإطلاق.`,`Abu Bakar menyamakan pemberian; Umar menaikkan had khamr menjadi 80; Utsman mengirim salinan mushaf ke berbagai negeri; Ali: menikahi wanita dalam iddah tidak membuatnya haram selamanya. Aisyah: wanita paling faqih di umat ini.`]]],
+['الباب الخامس: عصر صغار الصحابة، والمدارس الفقهية، والأئمة الأربعة',[
+[`الصحابي: من لقي النبي ﷺ مؤمناً به، ومات على الإسلام. التابعي: كل مسلم لم ير النبي ﷺ ورأى الصحابي ولقيه.
+تطورات الفقه في هذا العصر: اتساع دائرة الفقه وكثرة الخلاف، شيوع رواية الحديث، ظهور المدارس الفقهية.`,`Sahabi: bertemu Nabi dalam keadaan beriman dan wafat dalam Islam. Tabi’i: tidak melihat Nabi tetapi bertemu sahabat. Masa ini khilaf meluas, riwayat hadits marak, dan muncul madrasah fikih.`],
+[`البداية الفعلية للوضع: العام الحادي والأربعين للهجرة.
+أسبابه: العداوة الدينية، التعصب، التساهل، الطمع في رغبة دنيوية.
+جهود العلماء في مقاومة الوضع: جمع الأحاديث الثابتة، الاهتمام بالإسناد، قواعد الحديث، التأليف في الوضاعين وفي الموضوعات.`,`Pemalsuan hadits mulai nyata pada 41 H, karena permusuhan agama, fanatisme, sikap meremehkan, dan ambisi duniawi. Ulama melawannya dengan menghimpun hadits sahih, meneliti sanad, menyusun kaidah, serta menulis kitab tentang pemalsu dan hadits palsu.`],
+[`مدرسة الرأي: نشأت في العراق (الكوفة والبصرة)، امتداد لعبد الله بن مسعود. المنهج: الأخذ بالرأي والاجتهاد عند عدم وجود نص صريح، والبحث في علل الأحكام.
+مدرسة الحديث: نشأت في الحجاز (مكة والمدينة). المنهج: الوقوف عند نصوص الكتاب والسنة وآثار الصحابة، وعدم التوسع في الاستنباط.`,`Ra’yi: di Irak, jejak Ibnu Mas’ud, berijtihad bila tidak ada nash dan mencari ‘illat. Hadits: di Hijaz, berpegang pada nash dan atsar, tidak memperluas istinbath.`],
+[`أبو حنيفة النعمان (80 - 150 هـ): أهم شيوخه حماد بن أبي سليمان وعطاء بن أبي رباح.
+أصوله: الكتاب، السنة، الإجماع (إجماع الصحابة)، القياس، الاستحسان، العرف.
+تلاميذه: أبو يوسف، محمد بن الحسن الشيباني (132 - 187 هـ)، زفر، الحسن بن زياد.`,`Abu Hanifah: guru utamanya Hammad dan ‘Atha’. Ushulnya Al-Qur’an, Sunnah, ijma’ sahabat, qiyas, istihsan, ‘urf. Muridnya Abu Yusuf, Asy-Syaibani, Zufar, Al-Hasan bin Ziyad. Wafat Asy-Syaibani 187 H mengikuti muqarrar; banyak sumber lain menulis 189 H.`],
+[`مالك بن أنس (93 - 179 هـ): من شيوخه ابن هرمز وربيعة الرأي.
+الأصل المميز لمذهبه: عمل أهل المدينة.`,`Imam Malik: di antara gurunya Ibnu Hurmuz dan Rabi’ah. Ciri khas mazhabnya amal penduduk Madinah.`],
+[`الشافعي: ولد بغزة سنة 150 هـ، وهو أول من وضع لبنة علم أصول الفقه في كتابه "الرسالة".
+من تلاميذه: المزني، والربيع المرادي.`,`Imam Syafi’i: lahir di Gaza 150 H, peletak dasar ushul fiqh lewat Al-Risalah. Muridnya Al-Muzani dan Ar-Rabi’.`],
+[`أحمد بن حنبل (164 - 241 هـ): لقبه ناصر السنة.
+أصوله بالترتيب: النصوص، فتاوى الصحابة التي لا يعرف لها مخالف، التخير من أقوال الصحابة، الحديث المرسل والضعيف، القياس، الاستحسان، الاستصحاب.`,`Imam Ahmad, bergelar pembela Sunnah. Ushulnya berurutan: nash, fatwa sahabat tanpa penyelisih, memilih pendapat sahabat, hadits mursal dan dha’if, qiyas, istihsan, istishhab.`]]],
+['الباب السادس: دور التقليد والنهضة الفقهية الحديثة',[
+[`دور تنظيم الثروة الفقهية والتقليد: من منتصف القرن الرابع الهجري إلى سقوط بغداد 656 هـ.
+أسباب ظهور التقليد: ضعف الدولة العباسية وانقسامها، الدعاية للمذاهب، ضعف الثقة بالقضاة.`,`Masa taqlid: pertengahan abad 4 H sampai jatuhnya Baghdad 656 H. Sebabnya: negara melemah dan terpecah, propaganda mazhab, dan turunnya kepercayaan pada qadhi.`],
+[`مرحلة الجمود الفقهي: من منتصف القرن السابع الهجري. سماتها: التقليد المطلق للمذاهب الأربعة، الاختصار الشديد، انتشار الشروح والحواشي.`,`Masa jumud (sejak pertengahan abad 7 H): taqlid mutlak, ringkasan yang sangat padat, lalu syarah dan hasyiyah.`],
+[`أهداف النهضة الفقهية: القضاء على التقليد المحض، الخروج من تعقيدات الشروح والمتون، تأصيل النظريات الفقهية العامة، نبذ التعصب بين المذاهب.
+قال الشافعي: "إذا رأيتم كلامي يخالف الحديث فاضربوا بكلامي عرض الحائط".`,`Tujuan kebangkitan: mengakhiri taqlid buta, keluar dari rumitnya matan dan syarah, merumuskan teori fikih umum, dan meninggalkan fanatisme. Syafi’i: bila ucapanku menyalahi hadits, buanglah ucapanku.`],
+[`مجلة الأحكام العدلية: أصدرتها الدولة العثمانية عام 1869م، في 1851 مادة، من الرأي الراجح في المذهب الحنفي.
+قانون 25 لسنة 1929م: الطلاق الثلاث بلفظ واحد يقع طلقة واحدة.`,`Majallah (Utsmani, 1869): 1851 pasal dari pendapat rajih Hanafi. UU Mesir 25/1929: talak tiga dengan satu ucapan jatuh satu.`],
+[`الموسوعة الفقهية الكويتية: 45 جزءاً، بالترتيب الهجائي.
+مجمع البحوث الإسلامية: أنشئ بقانون 103 لسنة 1961م، ويرأسه شيخ الأزهر.`,`Ensiklopedia Fikih Kuwait: 45 jilid menurut abjad. Majma’ al-Buhuts: dibentuk dengan UU 103/1961, dipimpin Syaikh Al-Azhar.`],
+[`الأزهر: تأسس في عهد الدولة الفاطمية، ووضع حجر الأساس عام 359 هـ.
+مؤتمر القانون المقارن (لاهاي 1937م): اعتبار الشريعة الإسلامية مصدراً من مصادر التشريع العام، حية صالحة للتطور، قائمة بذاتها.`,`Al-Azhar didirikan pada masa Fathimiyah (359 H). Konferensi Den Haag mengakui syariat sebagai sumber hukum yang hidup dan mandiri. PDF menulis 1973; tahun itu keliru karena Syaikh Syaltut, ketua delegasi menurut PDF, wafat 1963.`]]]
+].forEach(([judul,isi])=>el('details','<summary dir="rtl" class="ar">'+judul+'</summary>'+isi.map(([a,t])=>`<p class="ar" lang="ar" dir="rtl">${a}</p><p class="tr">${t}</p>`).join(''),$('#Materi')));
+
+
+
+el('style','.ar{font:1.3rem/2.1 Amiri,serif;white-space:pre-line;margin:14px 0 0}.tr{white-space:pre-line;margin:4px 0;border-bottom:1px solid var(--line);padding-bottom:10px}',document.head);
+el('h2','Mashadir al-Tasyri’: teks Arab dan terjemah',$('#Materi'));
+[
+['القرآن الكريم',[
+[`القرآن في اللغة: أن مصدر قرأ يقرأ، قراءة وقرآناً، ثم اشتهر الاستعمال فيما بين أيدينا.
+وفي الاصطلاح: تعددت تعريفات الأصوليين للقرآن.`,`Bahasa: mashdar dari qara’a–yaqra’u, qira’atan wa qur’anan, lalu populer untuk kitab di tangan kita. Istilah: definisi ulama ushul beragam (rinciannya terpotong di screenshot).`],
+[`خصائص القرآن الكريم: ١. إلهية النص القرآني ٢. عربية النص القرآني ٣. النقل المتواتر`,`Ciri Al-Qur’an: teksnya dari Allah, berbahasa Arab, diriwayatkan secara mutawatir.`],
+[`الإعجاز البياني والبلاغي: احتوى القرآن نظماً بديعاً لم يكن للعرب به عهد قبل النبي ﷺ.
+الإعجاز التشريعي: اتسم التشريعي بمراعاة مصالح الناس عموماً، دون ما نظر إلى اختلاف الزمان والمكان.`,`Mukjizat bayan dan balaghah: susunan indah yang belum dikenal bangsa Arab. Mukjizat tasyri’: menjaga maslahat manusia di segala zaman dan tempat.`],
+[`غيوب الماضي: ممثلة في قصص الأنبياء السابقين وأحوالهم مع أقوامهم، وذكره بدايات الخلق.
+غيوب الحاضر: حيث أخبر الله تعالى نبيَّه ﷺ بأمور باطنة في النفوس لا يمكن لأحد أن يطلع عليها.
+غيوب المستقبل: وهي إخبار الله نبيه ﷺ بأمور لم تحدث، كشف أسرار المنافقين وغيرها.`,`Berita gaib masa lalu: kisah para nabi dan awal penciptaan. Masa kini: isi hati yang tak diketahui orang. Masa depan: hal yang belum terjadi (sumber juga menyebut terbongkarnya rahasia munafik).`],
+[`الدلالة القطعية: هي تلك الدلالة التي لا تحمل إلا معنى واحداً، ولا يُفهم غيره منها، ولا ينظر إلى الدلالة التي لا ترتفع إلى حقيقة أو مجاز، أو مجاز لوضوح المعنى المقصود. ومن أمثلته: (وَلَكُمْ نِصْفُ مَا تَرَكَ أَزْوَاجُكُمْ)، (الزَّانِيَةُ وَالزَّانِي فَاجْلِدُوا كُلَّ وَاحِدٍ مِّنْهُمَا مِائَةَ جَلْدَةٍ).
+الدلالة الظنية: هي الدلالة التي تحتمل معانٍ أخرى غير المعنى الأصلي، ومن أمثلته: (وَالْمُطَلَّقَاتُ يَتَرَبَّصْنَ بِأَنفُسِهِنَّ ثَلَاثَةَ قُرُوءٍ)، فيراد به الحيض، كما يراد به الطهر.`,`Qath’i: hanya mengandung satu makna, contohnya bagian waris suami dan had zina 100 cambukan. Zhanni: mungkin bermakna lain, contohnya quru’ yang bisa berarti haid atau suci.`]]],
+['السنة',[
+[`السنة في اللغة: هي الطريقة. وفي الاصطلاح: ما صدر عن النبي من غير القرآن من قول أو فعل أو تقرير.`,`Bahasa: jalan. Istilah: ucapan, perbuatan, atau persetujuan Nabi selain Al-Qur’an.`],
+[`السنة القولية: وهي الأقوال التي صدرت من رسول الله ﷺ بعد نزول الوحي.
+السنة الفعلية: هي أفعال النبي ﷺ غير الجبلية، وهي ما صدر المسلمون من لسانه ويده.
+السنة التقريرية: هي ما نقله من أفعال التي تبينه ﷺ فيما يتعلق بأمور الدين.`,`Qauliyah: ucapan setelah turunnya wahyu. Fi’liyah: perbuatan beliau yang bukan tabiat manusiawi. Taqririyah: menurut pengertian umum, persetujuan atau diamnya Nabi atas suatu perbuatan (redaksi sumber kurang jelas).`],
+[`أقسامها باعتبار السند: المتواترة، المشهورة، الآحاد.`,`Menurut sanad: mutawatir, masyhur, ahad.`],
+[`المرحلة الأولى: التدوين الفعلي للسنة، فلم يتخذ بمثل ما حظي به القرآن من الكتابة والتدوين في عصر الرسول، بل إن المعول عليه في السنة هو الحفظ والرواية.
+المرحلة الثانية: عندما كتب عبد العزيز بن مروان أمير مصر إلى كثر بن مرة الحضرمي أمرا إياه أن يكتب إليه ما سمع به من أصحاب رسول الله ﷺ.
+المرحلة الثالثة: عمر بن عبد العزيز أرسل إلى جميع ولاته وأمرهم أن يبعثوا إليه بأحاديث رسول الله ﷺ ليجمعها.`,`Tahap 1: di masa Rasul bertumpu pada hafalan dan riwayat. Tahap 2: Abdul Aziz bin Marwan meminta Katsir bin Murrah menuliskan hadits. Tahap 3: Umar bin Abdul Aziz memerintahkan para gubernur mengumpulkan hadits.`]]],
+['الإجماع',[
+[`في اللغة: العزم على الشيئ والاتفاق. وفي الاصطلاح: عرف الغزالي الإجماع بأنه: اتفاق أمة محمد ﷺ على أمر من الأمور الدينية.
+أنواعه: الإجماع الصريح، الإجماع السكوتي.`,`Bahasa: tekad dan kesepakatan. Al-Ghazali: kesepakatan umat Muhammad atas suatu urusan agama. Jenis: sharih dan sukuti.`],
+[`القول الأول: الإجماع السكوتي حجةٌ، وهو قول أكثر الأحناف، وأحمد بن حنبل.
+القول الثاني: لا يعتبر إجماعاً ولا حجة، وهو ما ذهب إليه الشافعي، والمالكية.
+القول الثالث: حجة ظنية كخبر الآحاد وليس إجماعاً، وهو لبعض المعتزلة.
+الراجح: القول الثاني.`,`Sukuti: (1) hujjah: mayoritas Hanafi dan Ahmad; (2) bukan ijma’ dan bukan hujjah: Syafi’i dan Malikiyah; (3) hujjah zhanniyah seperti khabar ahad, bukan ijma’: sebagian Mu’tazilah. Yang rajih: pendapat kedua.`]]],
+['القياس',[
+[`في اللغة: التقدير، أي معرفة قدر أحد الشئنين بالآخر.
+وفي الاصطلاح: هو إثبات مثل حكم معلوم في معلوم آخر، لاشتراكهما في علة الحكم عند المثبت.`,`Bahasa: mengukur. Istilah: menetapkan hukum yang semisal pada perkara lain karena sama ‘illatnya menurut yang menetapkan.`],
+[`الأصل (المقيس عليه): النص الدال على الحكم، مثل الأصل هو الخمر في تحريم النبيذ.
+الفرع (المقيس): ففي مثال الخمر يكون الفرع هو النبيذ.
+حكم الأصل.`,`Rukun: ashl (khamr), far’ (nabidz), hukum ashl. Rukun keempat, ‘illat (memabukkan), ada di PDF pertama.`]]],
+['الاستحسان',[
+[`في اللغة: ماخوذ من الحسن وهو ضد القبح. وفي الاصطلاح: تنوعت عبارات الأصوليين واختلفت في تحديد معنى الاستحسان.`,`Bahasa: dari kata husn (baik), lawan buruk. Istilah: rumusan ulama ushul beragam.`],
+[`الاستحسان بالنص: أن يعدل المجتهد عن الحكم في المسألة بما هو مقرر في نظائرها لوجود دليل خاص. مثاله: بقاء صيام من أكل وشرب ناسياً.
+الاستحسان بالإجماع: أن يجمع العلماء على الفتوى في مسألة معينة بحكم غير الحكم الوارد في نظائرها. مثاله: جواز الاستصناع.
+الاستحسان بالضرورة: أن يعدل المجتهد عن الحكم بمقتضى قواعد القياس لوجود ضرورة. مثاله: طهارة الآبار والحياض التي وقعت فيها النجاسة.
+الاستحسان بالعرف: أن يفتي المجتهد بحكم غير المعهود في نظائرها، استناداً إلى عرف الناس. مثاله: جواز وقف المنقول.
+الاستحسان بالمصلحة: إذا كان سبب مخالفة حكم القياس هو مراعاة مصلحة الناس، ورفع الحرج. مثاله: إعطاء الزكاة لبني هاشم.`,`Istihsan: beralih dari hukum perkara sejenis karena: nash (puasa orang lupa), ijma’ (istishna’), darurat (sucinya sumur terkena najis), ‘urf (wakaf benda bergerak), maslahat (zakat untuk Bani Hasyim).`]]],
+['المصلحة المرسلة',[
+[`في اللغة: الاستقامة على الحال في الحال المستقيم نفسة.
+وفي الاصطلاح: كل مصلحة جمعت إلى مقصود شرعي علم، ولكنها لا تسمى قياساً، بل تسمى مصلحة مرسلة.`,`Bahasa: keadaan yang lurus. Istilah: maslahat yang kembali kepada tujuan syariat yang diketahui, tetapi disebut maslahah mursalah, bukan qiyas.`],
+[`الضرورية: التي لا بد منها لقيام مصالح الدين والدنيا.
+الحاجية: المقاصد التي يفتقر إليها للتوسعة ورفع الضيق الذي يؤدي إلى الحرج والمشقة.
+التحسينية: الأخذ بما يليق من محاسن العبادات، وتجنب الأحوال المدنسات.`,`Dharuriyat: mutlak perlu bagi agama dan dunia. Hajiyat: memberi kelapangan dan menghilangkan kesulitan. Tahsiniyat: mengambil yang pantas dan menjauhi hal yang mengotori.`]]],
+['سد الذرائع',[
+[`السد في اللغة: المنع، والذرائع جمع ذريعة، وهي الوسيلة المؤدية إلى الشيء.
+والذريعة في الاصطلاح: ما كان وسيلة وطريقاً إلى الشيء، سواء كان مشروعاً أم غير مشروع.`,`Sadd: mencegah. Dzari’ah: sarana menuju sesuatu, baik yang disyariatkan maupun tidak.`],
+[`أقسامها: ١. ما يكون أداؤه إلى المفسدة قطعياً. ٢. نادراً. ٣. كثيراً بحيث يغلب على الظن الراجح كبيع السلاح في وقت الفتن. ٤. ما يكون ترتب المفسدة على الفعل كثيراً، ولكن لا يبلغ درجة الغالب الراجح، كالبيع بالأجل الذي يؤدي إلى الربا كثيراً.`,`Mengantar ke kerusakan: (1) pasti, (2) jarang, (3) dugaan kuat, seperti menjual senjata saat fitnah, (4) sering tetapi tidak dominan, seperti jual tempo yang kerap berujung riba.`],
+[`المذهب الأول: الأئمة الأربعة وأغلب أهل العلم: حجة، وتوسع المالكية والحنابلة، وضيق الحنفية والشافعية. واستدلوا بقوله تعالى: (وَلَا تَسُبُّوا الَّذِينَ يَدْعُونَ مِن دُونِ اللَّهِ فَيَسُبُّوا اللَّهَ عَدْوًا بِغَيْرِ عِلْمٍ).
+المذهب الثاني: ابن حزم وأهل الظاهر: عدم اعتبارها.
+الراجح: قول الجمهور.`,`Empat imam dan mayoritas: hujjah. Ibnu Hazm dan Zhahiriyah: tidak. Yang rajih: pendapat jumhur.`]]],
+['العرف',[
+[`في اللغة: ضد النكر. وفي الاصطلاح: هو ما استقر في النفوس من الأمور المتفقة وتلقته الطباع السليمة.`,`Bahasa: lawan munkar. Istilah: hal yang mapan dalam jiwa dan diterima tabiat yang sehat.`],
+[`القولي: اللفظ الذي تعارف الناس على أنه يراد منه غير المعنى الأصلي.
+العملي: تعارف الناس على أفعال أو معاملات محددة.
+العام: ما تعارف عليه الناس في كل البلاد كدخول الحمام ودفع الأجرة.
+الخاص: تعارف التجار في بلد على إثبات ديونهم في دفاتر خاصة.
+الصحيح: ليس فيه مخالفة شرعية كقبض الزوجة المهر قبل الدخول.
+الفاسد: الذي يحل حراماً أو يحرم حلالاً، كالاتجار في الخمر وشربها.`,`Qauli (ucapan), ‘amali (perbuatan), umum (semua negeri), khusus (kalangan tertentu), sahih (tidak melanggar syariat), fasid (menghalalkan yang haram atau sebaliknya).`],
+[`شروط اعتبار العرف:
+الأول: أن يكون العرف صحيحاً؛ أي لا يخالف نصاً من الكتاب أو السنة أو إجماعاً أو قياساً.
+الثاني: أن يكون العرف مطرداً أو غالباً.
+الثالث: أن يكون العرف سابقاً على التصرف المراد تحكيمه فيه.
+الرابع: ألا يوجد قول أو فعل من المتعاقدين يفيد عكس ما يقتضيه العرف.`,`Empat syarat ‘urf: (1) sahih, tidak menyalahi Al-Qur’an, Sunnah, ijma’ atau qiyas; (2) berlaku terus atau dominan; (3) sudah ada sebelum tindakan yang dihukumi; (4) tidak ada ucapan atau perbuatan pihak berakad yang menunjukkan kebalikannya.`]]],
+['شرع من قبلنا',[
+[`الأحكام التي شرعها الله عز وجل لرجل من رجل للأمم السابقة والإنساها أن يكون منها مهجاً لهم.
+أقسامه: ١. المنقول الينا من كتب اصحاب تلك الشرائع ٢. ما نقل الينا من احكام تلك الشرائع`,`Hukum yang disyariatkan Allah bagi umat terdahulu (redaksi sumber rusak). Pembagian: yang dinukil dari kitab mereka, dan hukum mereka yang dinukil kepada kita.`]]],
+['قول الصحابي',[
+[`مأخوذ من الفعل "صحب"، والصحبة الملازمة. وعرفه الإمام البخاري بأنه: من صحب النبي ﷺ أو رآه من المسلمين، ومات على دين الإسلام.`,`Dari kata shahiba (menyertai). Al-Bukhari: muslim yang menyertai atau melihat Nabi dan wafat dalam Islam.`],
+[`المتفق عليه: إذا خالف قول صحابي قول صحابي آخر، فليس بحجة. إذا اتفق الصحابة (إجماع)، فهو حجة.
+المختلف فيه: قول الصحابي الذي لم يخالفه غيره، هل هو حجة على التابعين ومن بعدهم؟
+القول الأول (جمهور الأصوليين): ليس بحجة.
+القول الثاني (مالك، أكثر الحنفية، الشافعي في القديم): حجة، ومقدم على القياس.
+القول الثالث: حجة إذا انضم إليه القياس.
+الراجح: ليس بحجة (قول الجمهور).`,`Disepakati: pendapat sahabat yang diselisihi sahabat lain bukan hujjah; ijma’ sahabat adalah hujjah. Diperselisihkan bila tidak ada yang menyelisihi: (1) jumhur ushuliyyin: bukan hujjah; (2) Malik, mayoritas Hanafi, qaul qadim Syafi’i: hujjah dan didahulukan atas qiyas; (3) hujjah bila didukung qiyas. Rajih: bukan hujjah.`]]],
+['الاستصحاب',[
+[`في اللغة: مأخوذ من صحب يصحب، بمعنى الحفظ والمنع.
+وفي الاصطلاح: بقاء حكم الأصل الثابت بالنصوص حتى يقوم الدليل على التغيير.`,`Istilah: tetapnya hukum asal yang ditetapkan nash sampai ada dalil yang mengubahnya.`],
+[`أنواعه: استصحاب البراءة الأصلية، الوصف المثبت للحكم الشرعي، حكم دل الشارع على ثبوته ودوامه، العموم إلى أن يرد التخصيص والنهي إلى أن يرد النسخ، الحكم الثابت بالإجماع في محل الخلاف، الاستصحاب المقلوب.`,`Jenis: bara’ah ashliyah; sifat yang menetapkan hukum; hukum yang ditunjukkan tetap; keumuman sampai ada takhshish; hukum ijma’ pada tempat khilaf; istishhab terbalik.`],
+[`القول الأول: حجة على الإطلاق. الثاني: ليس بحجة. الثالث: حجة للدفع دون الإثبات. الراجح: قول الجمهور بحجيته مطلقاً.`,`Hujjah mutlak; bukan hujjah; hanya untuk menolak, bukan menetapkan. Rajih: hujjah mutlak.`]]]
+].forEach(([judul,isi])=>el('details','<summary lang="ar" dir="rtl" class="ar">'+judul+'</summary>'+isi.map(([a,t])=>`<p class="ar" lang="ar" dir="rtl">${a}</p><p class="tr">${t}</p>`).join(''),$('#Materi')));
+
+const td={Khamr:[['Isyarat halus (An-Nahl: 67)','Sakar dibedakan dari rezeki yang baik.'],['Timbangan akal (Al-Baqarah: 219)','Dosanya lebih besar daripada manfaatnya.'],['Larangan sebagian (An-Nisa: 43)','Jangan shalat dalam keadaan mabuk.'],['Haram total (Al-Ma’idah: 90)','Jauhilah: perbuatan setan.']],
+Riba:[['Tidak berkah (Ar-Rum: 39)','Riba tidak bertambah di sisi Allah.'],['Celaan (An-Nisa: 161)','Disebut sebagai perilaku buruk Yahudi.'],['Larangan sebagian (Ali ‘Imran: 130)','Jangan memakan riba berlipat ganda.'],['Haram total (Al-Baqarah: 278–279)','Tinggalkan sisa riba.']]};
+let jenis='Khamr';
+const geser=()=>{const i=+$('#kh').value,d=td[jenis][i];$('#khOut').innerHTML=`<h3>${jenis}, tahap ${i+1}: ${d[0]}</h3><p>${d[1]}</p><progress max="4" value="${i+1}"></progress>`};
+Object.keys(td).forEach(n=>el('button',n,$('#tdP')).onclick=()=>{jenis=n;$('#kh').value=0;geser()});$('#kh').oninput=geser;geser();
+const tombol=(data,wadah,out)=>data.forEach(([n,h])=>el('button',n,$(wadah)).onclick=()=>$(out).innerHTML='<b>'+h+'</b>');
+tombol([['Nabidz memabukkan','‘Illat ada: haram.'],['Narkotika','‘Illat ada: haram.'],['Rendaman kurma segar','‘Illat tidak ada: mubah.'],['Cuka','Tidak memabukkan: tidak diqiyaskan pada khamr, mubah.']],'#qy','#qyOut');
+tombol([['Pasti','Dilarang. Contoh: menggali sumur di balik pintu rumah.'],['Jarang','Tetap mubah. Contoh: menjual makanan yang umumnya tidak berbahaya.'],['Diduga kuat','Dilarang. Contoh: menjual senjata saat fitnah.'],['Sering, tidak dominan','Sisi mafsadah dikuatkan. Contoh: jual tempo yang kerap berujung riba.']],'#sd','#sdOut');
+const sy=['Tidak menyalahi nash, ijma’ atau qiyas','Berlaku terus atau dominan','Sudah ada sebelum tindakan','Tidak ada pernyataan yang menyalahinya'].map(t=>{const l=el('label','',$('#urf')),c=el('input','',l);c.type='checkbox';l.append(' '+t);c.onchange=cekUrf;return c});
+function cekUrf(){const n=[...document.querySelectorAll('#urf input')].filter(c=>c.checked).length;$('#urfOut').innerHTML='<b>'+(n==4?'Empat syarat terpenuhi: ‘urf dapat dijadikan pertimbangan.':n+' dari 4 syarat: belum dapat dijadikan hujjah.')+'</b>'}cekUrf();
+function alur(i){const L=['Al-Qur’an','Sunnah','Ijma’ lewat musyawarah'],w=$('#istB');w.innerHTML='';
+if(i<3){$('#ist').textContent='Ada kasus baru. Apakah hukumnya ditemukan dalam '+L[i]+'?';el('button','Ya',w).onclick=()=>{$('#ist').textContent='Putuskan dengan '+L[i]+'.';w.innerHTML='';el('button','Ulangi',w).onclick=()=>alur(0)};el('button','Tidak',w).onclick=()=>alur(i+1)}
+else{$('#ist').textContent='Berijtihad dengan ra’yu sesuai maqashid syariah.';el('button','Ulangi',w).onclick=()=>alur(0)}}alur(0);
+
+const S=[["s","Definisi fikih","C1","الفقه في الاصطلاح هو…",["العلم بالأحكام الشرعية العملية من أدلتها التفصيلية","علم العقيدة فقط","جميع قوانين الدولة","تاريخ الأنبياء"]],
+["s","Istihsan","C3","من أكل ناسياً وهو صائم فصومه صحيح، وهذا مثال على…",["الاستحسان بالنص","الاستحسان بالعرف","سد الذرائع","الإجماع السكوتي"]],
+["s","Imam Syafi’i","C1","الكتاب الذي أسس به الإمام الشافعي علم أصول الفقه:",["الرسالة","الموطأ","المسند","الخراج"]],
+["s","Istishhab","C3","توضأ رجل ثم شك في الحدث، فيحكم ببقاء طهارته بناءً على…",["الاستصحاب","المصلحة المرسلة","قول الصحابي","شرع من قبلنا"]],
+["m","Darurat lima","C1","من الضرورات الخمس:",["الدين","العقل","المال","المنصب","التزين"],3],
+["m","Qiyas","C2","من أركان القياس:",["الأصل","الفرع","العلة","حكم الأصل","الإجماع"],4],
+["m","Madrasah ra’yi","C4","من أسباب انتشار مدرسة الرأي في العراق:",["التأثر بابن مسعود","كثرة الوضع في الحديث","البعد عن مركز الرواية","قلة الوقائع الجديدة"],3],
+["m","Ijtihad Umar","C2","من اجتهادات عمر بن الخطاب رضي الله عنه:",["عدم تقسيم أرض السواد","إيقاف الحد عام المجاعة","جمع الناس في التراويح على إمام","تأليف الموطأ"],3],
+["b","Syariah","C2","الشريعة أعم من الفقه.",1],
+["b","Fase Makkah","C2","المحور الأساسي في المرحلة المكية هو تفاصيل المعاملات.",0],
+["b","Kodifikasi","C1","وافق الإمام مالك على إلزام الناس بالموطأ قانوناً للدولة.",0],
+["b","Syubhat Romawi","C4","كل تشابه بين نظامين قانونيين يدل على الاقتباس.",0],
+["d","Tadarruj","C2","صل كل آية بمرحلتها في تحريم الخمر.",["المرحلة الأولى","المرحلة الثانية","المرحلة الثالثة","المرحلة الرابعة"],[["آية النساء 43",2],["آية النحل 67",0],["آية المائدة 90",3],["آية البقرة 219",1]]],
+["d","Empat imam","C2","صل كل وصف بإمامه.",["أبو حنيفة","مالك","الشافعي","أحمد"],[["المسند",3],["عمل أهل المدينة",1],["الرسالة",2],["الشهرة بالاستحسان",0]]],
+["d","Tingkat maslahat","C4","صنف الأمثلة حسب مرتبة المصلحة.",["الضروريات","الحاجيات","التحسينيات"],[["تحريم القتل",0],["رخصة المسافر",1],["التزين للمساجد",2],["عقد السلم",1]]],
+["s","Definisi fikih","C1","من أول من عرّف الفقه بأنه \"معرفة النفس ما لها وما عليها\"؟",["أبو حنيفة","مالك","الشافعي","أحمد"]],
+["s","Syubhat Romawi","C1","المستشرق الذي نفى تأثر الفقه بالقانون الروماني:",["نالينو","جولد تسيهر","فون كريمر","شيلدون آموس"]],
+["s","Kodifikasi","C1","صدرت مجلة الأحكام العدلية عام…",["1869م","1920م","1929م","1961م"]],
+["s","Tadarruj","C2","المرحلة الثالثة في تحريم الربا:",["النهي عن أكله أضعافاً مضاعفة","تحريم الربا كله","بيان أنه لا بركة فيه","التنديد به كخلق يهودي"]],
+["s","Periodisasi","C1","سقطت بغداد سنة…",["656 هـ","132 هـ","359 هـ","567 هـ"]],
+["s","Qaul shahabi","C2","قول الصحابي عند جمهور الأصوليين:",["ليس بحجة","حجة مطلقاً","كالإجماع","مقدم على النص"]],
+["s","Ijma’ sukuti","C2","القول الثالث في الإجماع السكوتي:",["حجة ظنية وليس إجماعاً","إجماع قطعي","لا اعتبار له مطلقاً","كالمتواتر"]],
+["s","‘Urf","C1","عدد شروط اعتبار العرف:",["أربعة","اثنان","ثلاثة","ستة"]],
+["s","Tadwin Sunnah","C1","من الذي أمر بتدوين السنة رسمياً؟",["عمر بن عبد العزيز","عمر بن الخطاب","معاوية","هارون الرشيد"]],
+["s","Khulafa","C1","الخليفة الذي نسخ المصحف ووزعه على الأمصار:",["عثمان","أبو بكر","عمر","علي"]],
+["s","Abu Hanifah","C1","الشيخ الأساسي لأبي حنيفة في الفقه:",["حماد بن أبي سليمان","ربيعة الرأي","ابن هرمز","سفيان بن عيينة"]],
+["s","Sadd dzari’ah","C3","منع بيع السلاح وقت الفتنة مبني على…",["سد الذرائع","الاستصحاب","قول الصحابي","شرع من قبلنا"]],
+["s","‘Urf","C3","بيع المعاطاة من…",["العرف العملي","العرف القولي","العرف الفاسد","الإجماع الصريح"]],
+["s","Istihsan","C3","جواز وقف الكتب (المنقول) استحسان بـ…",["العرف","النص","الضرورة","القياس الجلي"]],
+["s","Periodisasi","C1","ينتهي دور التكوين والتأسيس سنة…",["11 هـ","40 هـ","132 هـ","656 هـ"]],
+["s","Dalalah","C3","لفظ \"القروء\" مثال على الدلالة…",["الظنية","القطعية","المتواترة","السكوتية"]],
+["m","Syariah","C2","من شروط إطلاق لفظ \"الشريعة\":",["أن يكون مصدرها الله","ألا يصيبها التبديل","خلوها من الأهواء","أن تكون من وضع البشر","أن تكون مؤقتة"],3],
+["m","Sumber hukum","C2","من المصادر المختلف فيها:",["الاستحسان","المصلحة المرسلة","الاستصحاب","القرآن","السنة"],3],
+["m","‘Urf","C2","من شروط اعتبار العرف:",["أن يكون صحيحاً","أن يكون مطرداً أو غالباً","أن يكون سابقاً","ألا يوجد ما يعارضه من المتعاقدين","أن يختص ببلد واحد"],4],
+["m","Sunnah","C2","أقسام السنة من حيث الذات:",["القولية","الفعلية","التقريرية","المتواترة","المشهورة"],3],
+["m","Abu Hanifah","C1","من تلاميذ أبي حنيفة:",["أبو يوسف","الشيباني","زفر","المزني","الربيع"],3],
+["m","Asas tasyri’","C2","من أسس التشريع الإسلامي:",["قلة التكاليف","رفع الحرج","التدرج","المشقة والتشديد","النزول دفعة واحدة"],3],
+["b","Khawarij","C2","ظهرت الخوارج بعد قضية التحكيم.",1],
+["b","Fase Makkah","C1","المرحلة المكية نحو 13 سنة ومحورها العقيدة.",1],
+["b","Ijma’","C2","وقع الإجماع في حياة الرسول ﷺ.",0],
+["b","Qiyas","C1","القياس حجة عند جمهور العلماء.",1],
+["b","Madrasah","C1","نشأت مدرسة الحديث في العراق.",0],
+["b","Syafi’i","C1","كتاب الرسالة من تأليف الإمام مالك.",0],
+["b","Ijtihad Umar","C4","أوقف عمر حد السرقة عام المجاعة لشبهة الضرورة.",1],
+["b","Istishhab","C2","الراجح أن الاستصحاب حجة مطلقاً.",1],
+["b","‘Urf","C4","العرف الذي يحل الحرام معتبر شرعاً.",0],
+["b","Imam Ahmad","C2","يقدم الإمام أحمد القياس على الحديث الضعيف.",0],
+["d","Rukun qiyas","C3","صل عناصر قياس النبيذ على الخمر بأركانه.",["الأصل","الفرع","حكم الأصل","العلة"],[["الإسكار",3],["الخمر",0],["الحرمة",2],["النبيذ",1]]],
+["d","Istihsan","C4","صل كل مثال بنوع استحسانه.",["بالنص","بالإجماع","بالضرورة","بالعرف"],[["عقد الاستصناع",1],["البئر التي وقعت فيها نجاسة",2],["صوم الناسي",0],["وقف الكتب",3]]],
+["d","Periodisasi","C2","رتب أدوار الفقه.",["الأول","الثاني","الثالث","الرابع"],[["نشوء المذاهب وازدهارها",2],["عصر الرسول ﷺ",0],["التقليد",3],["الخلفاء الراشدون والأمويون",1]]]];
+const nm={s:'إجابة واحدة',m:'اختيار متعدد',b:'صواب أو خطأ',d:'السحب والإفلات'};
+S.forEach((q,i)=>el('tr',`<td>${i+1}</td><td>${q[1]}</td><td>${q[2]}</td><td>${nm[q[0]]}</td>`,$('#kisi')));
+let cek=[],pilih=null;
+function buat(){cek=[];pilih=null;$('#quiz').innerHTML='';$('#hasil').textContent='Skor muncul di sini.';
+S.forEach((q,i)=>{const [t,,,soal,a,b]=q,box=el('div',`<p><b>${i+1}. ${soal}</b><br><small>${nm[t]}${t=='d'?': اسحب البطاقة، أو اضغط عليها ثم على المربع':t=='m'?': اختر كل الإجابات الصحيحة':''}</small></p>`,$('#quiz'),'box');box.dir='rtl';box.lang='ar';
+if(t!='d'){const o=t=='b'?[['صواب',a==1],['خطأ',a==0]]:acak(a.map((x,j)=>[x,j<(t=='m'?b:1)]));
+const inp=o.map(x=>{const l=el('label','',box),r=el('input','',l);r.type=t=='m'?'checkbox':'radio';r.name='q'+i;l.append(' '+x[0]);return[r,x[1]]});
+cek.push([box,()=>inp.every(([r,k])=>r.checked==k),o.filter(x=>x[1]).map(x=>x[0]).join('<br>')])}
+else{const bank=el('div','',box,'row zone'),row=el('div','',box,'row'),chips=[];
+const taruh=z=>{if(pilih&&pilih.closest('.box')==box){z.append(pilih);pilih.classList.remove('on');pilih=null}};
+const zona=z=>{z.onclick=()=>taruh(z);z.ondragover=e=>e.preventDefault();z.ondrop=e=>{e.preventDefault();taruh(z)}};zona(bank);
+const zs=a.map(n=>{const z=el('div','<b>'+n+'</b><br>',row,'zone');zona(z);return z});
+acak(b).forEach(([x,k])=>{const c=el('button',x,bank);c.draggable=true;const ambil=()=>{pilih&&pilih.classList.remove('on');pilih=c;c.classList.add('on')};c.onclick=e=>{e.stopPropagation();ambil()};c.ondragstart=e=>{e.dataTransfer.setData('text',x);ambil()};chips.push([c,zs[k]])});
+cek.push([box,()=>chips.every(([c,z])=>c.parentNode==z),b.map(([x,k])=>x+' : '+a[k]).join('<br>')])}})}
+function nilai(){let n=0;cek.forEach(([box,f,kunci])=>{const ok=f();box.querySelector('.key')?.remove();ok||el('p','<b>الإجابة الصحيحة:</b><br>'+kunci,box,'key');n+=ok;box.classList.remove('ok','no');box.classList.add(ok?'ok':'no')});const s=Math.round(n/S.length*100);$('#hasil').textContent=`${$('#nama').value||'Kamu'}: ${n}/${S.length} benar, skor ${s}. `+(s>=80?'Mumtaz! Coba jelaskan jawabanmu ke teman.':'Pelajari kunci jawaban pada soal berwarna merah, lalu ulangi.')}
+buat();
+
+const tabs=['Tujuan','Materi','Simulasi','Latihan'];
+tabs.forEach(n=>{const b=el('button',n,$('#nav'));b.onclick=()=>{tabs.forEach(x=>$('#'+x).classList.toggle('show',x==n));[...$('#nav').children].forEach(c=>c.classList.toggle('on',c==b))}});$('#nav').firstChild.click();
+
+onpointermove=e=>{$('#glow').style.left=e.clientX+'px';$('#glow').style.top=e.clientY+'px'};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.box,details').forEach(c=>{c.onmousemove=e=>{const r=c.getBoundingClientRect();c.style.transform=`perspective(900px) rotateX(${(.5-(e.clientY-r.top)/r.height)*2}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*2}deg)`};c.onmouseleave=()=>c.style.transform=''});
+</script>
+</body>
+</html>
